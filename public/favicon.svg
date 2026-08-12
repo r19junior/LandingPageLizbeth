@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Fondo circular con gradiente rosa -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C9607F"/>
-      <stop offset="100%" stop-color="#B94F7A"/>
-    </linearGradient>
-  </defs>
-  <circle cx="32" cy="32" r="32" fill="url(#bg)"/>
-  <!-- Cruz médica blanca -->
-  <rect x="26" y="14" width="12" height="36" rx="4" fill="white"/>
-  <rect x="14" y="26" width="36" height="12" rx="4" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Círculo rosa de fondo -->
+  <circle cx="32" cy="32" r="32" fill="#B94F7A"/>
+  <!-- Corazón blanco centrado -->
+  <path
+    d="M32 46 C32 46 16 36 16 24.5 C16 19.25 20.25 15 25.5 15 C28.5 15 31.2 16.7 32 18.5 C32.8 16.7 35.5 15 38.5 15 C43.75 15 48 19.25 48 24.5 C48 36 32 46 32 46Z"
+    fill="white"
+  />
 </svg>
