@@ -1,5 +1,6 @@
 ---
 // Navbar.astro — Navegación principal sticky con soporte móvil
+const WA = "https://wa.me/51990551140?text=Hola%2C%20necesito%20atenci%C3%B3n%20de%20enfermer%C3%ADa";
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-md">
@@ -44,7 +45,9 @@
 
     <!-- CTA Desktop -->
     <a
-      href="#contacto"
+      href={WA}
+      target="_blank"
+      rel="noopener noreferrer"
       id="navbar-cta"
       class="hidden rounded-[var(--radius-pill)] bg-rosa-primary px-5 py-3 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-rosa-secondary md:inline-flex"
     >
@@ -81,7 +84,9 @@
       <a href="#contacto" class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Contacto</a>
       <div class="mt-2 border-t border-border pt-3">
         <a
-          href="#contacto"
+          href={WA}
+          target="_blank"
+          rel="noopener noreferrer"
           class="block rounded-[var(--radius-pill)] bg-rosa-primary px-5 py-3 text-center text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition-all hover:bg-rosa-secondary"
           onclick="closeMobileMenu()"
         >
