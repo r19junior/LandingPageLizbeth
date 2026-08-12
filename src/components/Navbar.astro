@@ -1,0 +1,129 @@
+---
+// Navbar.astro — Navegación principal sticky con soporte móvil
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-md">
+  <nav class="mx-auto flex h-20 max-w-[var(--width-site)] items-center justify-between px-4 sm:px-5">
+
+    <!-- Logo -->
+    <a href="#inicio" class="flex items-center gap-3" aria-label="Inicio - Lizbeth Callo Huayna">
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-rosa-primary text-white text-lg leading-none select-none"
+        aria-hidden="true"
+      >
+        ♥
+      </span>
+      <div class="hidden sm:block">
+        <span class="block text-sm font-bold text-ink leading-tight">
+          Lizbeth Callo Huayna
+        </span>
+        <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-rosa-primary">
+          Enfermera
+        </span>
+      </div>
+    </a>
+
+    <!-- Navegación Desktop -->
+    <div class="hidden items-center gap-7 lg:flex" role="navigation" aria-label="Menú principal">
+      <a href="#inicio" class="text-sm font-medium text-ink-text transition-colors duration-200 hover:text-rosa-primary">
+        Inicio
+      </a>
+      <a href="#servicios" class="text-sm font-medium text-ink-text transition-colors duration-200 hover:text-rosa-primary">
+        Servicios
+      </a>
+      <a href="#sobre-mi" class="text-sm font-medium text-ink-text transition-colors duration-200 hover:text-rosa-primary">
+        Sobre mí
+      </a>
+      <a href="#domicilio" class="text-sm font-medium text-ink-text transition-colors duration-200 hover:text-rosa-primary">
+        Atención a domicilio
+      </a>
+      <a href="#contacto" class="text-sm font-medium text-ink-text transition-colors duration-200 hover:text-rosa-primary">
+        Contacto
+      </a>
+    </div>
+
+    <!-- CTA Desktop -->
+    <a
+      href="#contacto"
+      id="navbar-cta"
+      class="hidden rounded-[var(--radius-pill)] bg-rosa-primary px-5 py-3 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-rosa-secondary md:inline-flex"
+    >
+      Solicitar atención
+    </a>
+
+    <!-- Botón hamburguesa Móvil -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-rosa-primary transition-colors hover:bg-rosa-light lg:hidden"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span id="icon-open" aria-hidden="true">☰</span>
+      <span id="icon-close" class="hidden" aria-hidden="true">✕</span>
+    </button>
+
+  </nav>
+
+  <!-- Menú Móvil desplegable -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-border bg-white/98 backdrop-blur-md lg:hidden"
+    role="navigation"
+    aria-label="Menú móvil"
+  >
+    <div class="flex flex-col gap-1 px-4 py-4 sm:px-5">
+      <a href="#inicio"   class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Inicio</a>
+      <a href="#servicios" class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Servicios</a>
+      <a href="#sobre-mi" class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Sobre mí</a>
+      <a href="#domicilio" class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Atención a domicilio</a>
+      <a href="#contacto" class="mobile-link rounded-xl px-4 py-3 text-sm font-medium text-ink-text transition-colors hover:bg-rosa-light hover:text-rosa-primary" onclick="closeMobileMenu()">Contacto</a>
+      <div class="mt-2 border-t border-border pt-3">
+        <a
+          href="#contacto"
+          class="block rounded-[var(--radius-pill)] bg-rosa-primary px-5 py-3 text-center text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition-all hover:bg-rosa-secondary"
+          onclick="closeMobileMenu()"
+        >
+          Solicitar atención
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function closeMobileMenu() {
+    menu?.classList.add('hidden');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    btn?.setAttribute('aria-expanded', 'false');
+  }
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    if (isOpen) {
+      closeMobileMenu();
+    } else {
+      menu?.classList.remove('hidden');
+      iconOpen?.classList.add('hidden');
+      iconClose?.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Cerrar menú al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    if (!btn?.contains(e.target as Node) && !menu?.contains(e.target as Node)) {
+      closeMobileMenu();
+    }
+  });
+
+  // Exponer para uso inline
+  (window as any).closeMobileMenu = closeMobileMenu;
+</script>
