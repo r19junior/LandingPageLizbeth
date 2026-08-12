@@ -2,42 +2,210 @@
 import '../styles/global.css';
 
 interface Props {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+  title = "Lizbeth Callo Huayna | Enfermera a Domicilio — Arequipa",
+  description = "Atención de enfermería profesional a domicilio en Arequipa. Inyectables, curaciones, terapia intravenosa, signos vitales, sondajes y más. Lizbeth Callo Huayna, CEP 128383. WhatsApp: 990 551 140.",
+  canonical = "https://lizbethenfermera.pe/",
+  ogImage = "/og-image.jpg",
+} = Astro.props;
+
+const siteName = "Lizbeth Callo Huayna — Enfermera";
+const twitterHandle = "";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- SEO adicional -->
-    <meta property="og:title" content={title} />
+    <!-- ═══════════════════════════════════════
+         SEO primario
+    ═══════════════════════════════════════ -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link  rel="canonical" href={canonical} />
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+
+    <!-- Autor / negocio -->
+    <meta name="author" content="Lizbeth Callo Huayna" />
+    <meta name="owner"  content="Lizbeth Callo Huayna" />
+
+    <!-- Palabras clave (complemento, no factor de ranking principal) -->
+    <meta name="keywords" content="enfermera a domicilio Arequipa, enfermería domiciliaria, inyectables a domicilio, curaciones a domicilio, terapia intravenosa domicilio, control signos vitales Arequipa, sondajes domicilio, CEP 128383, Lizbeth Callo Huayna" />
+
+    <!-- Geo / local SEO -->
+    <meta name="geo.region"      content="PE-AQP" />
+    <meta name="geo.placename"   content="Arequipa, Perú" />
+    <meta name="geo.position"    content="-16.4090;-71.5375" />
+    <meta name="ICBM"            content="-16.4090, -71.5375" />
+
+    <!-- Tema de color (barra del navegador en móvil) -->
+    <meta name="theme-color"            content="#B94F7A" />
+    <meta name="msapplication-TileColor" content="#B94F7A" />
+
+    <!-- ═══════════════════════════════════════
+         Open Graph (Facebook, WhatsApp, LinkedIn…)
+    ═══════════════════════════════════════ -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:locale"      content="es_PE" />
+    <meta property="og:site_name"   content={siteName} />
+    <meta property="og:title"       content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#B94F7A" />
+    <meta property="og:url"         content={canonical} />
+    <meta property="og:image"       content={ogImage} />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Lizbeth Callo Huayna — Enfermera a domicilio en Arequipa" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <!-- ═══════════════════════════════════════
+         Twitter Card
+    ═══════════════════════════════════════ -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={ogImage} />
+    {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
 
-    <!-- Google Fonts: Montserrat + Great Vibes -->
+    <!-- ═══════════════════════════════════════
+         Schema.org — Local Business JSON-LD
+    ═══════════════════════════════════════ -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Lizbeth Callo Huayna — Enfermera",
+      "description": description,
+      "url": canonical,
+      "telephone": "+51990551140",
+      "priceRange": "Consultar",
+      "image": ogImage,
+      "logo": "/favicon.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Arequipa",
+        "addressLocality": "Arequipa",
+        "addressRegion": "Arequipa",
+        "postalCode": "04001",
+        "addressCountry": "PE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -16.4090,
+        "longitude": -71.5375
+      },
+      "areaServed": [
+        "Cayma", "Cerro Colorado", "Yanahuara", "Cercado de Arequipa",
+        "José Luis Bustamante y Rivero", "Paucarpata", "Sachaca",
+        "Tiabaya", "Miraflores", "Mariano Melgar", "Alto Selva Alegre",
+        "Hunter", "Socabaya"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de Enfermería",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicación de medicamentos a domicilio" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Terapia intravenosa a domicilio" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Curaciones a domicilio" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Control de signos vitales" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sondajes a domicilio" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cuidado del recién nacido" } }
+        ]
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+51990551140",
+        "availableLanguage": "Spanish"
+      },
+      "sameAs": [
+        "https://wa.me/51990551140"
+      ],
+      "employee": {
+        "@type": "Person",
+        "name": "Lizbeth Callo Huayna",
+        "jobTitle": "Licenciada en Enfermería",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CEP 128383 — Colegio de Enfermeros del Perú"
+        }
+      }
+    })} />
+
+    <!-- ═══════════════════════════════════════
+         Favicons (todos los formatos)
+    ═══════════════════════════════════════ -->
+    <link rel="icon"             href="/favicon.ico"    sizes="16x16 32x32" />
+    <link rel="icon"             href="/favicon.svg"    type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="msapplication-config" content="none" />
+
+    <!-- ═══════════════════════════════════════
+         Fuentes tipográficas
+    ═══════════════════════════════════════ -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-
-    <title>{title}</title>
   </head>
+
   <body>
+    <!-- Barra de progreso de scroll -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <slot />
+
+    <!-- ── Scripts globales de animación ── -->
+    <script>
+      // 1. Scroll progress bar
+      const bar = document.getElementById('scroll-progress');
+      if (bar) {
+        window.addEventListener('scroll', () => {
+          const scrolled = window.scrollY;
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // 2. Reveal on scroll con Intersection Observer
+      const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-child]');
+      if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => obs.observe(el));
+      } else {
+        // Fallback: make everything visible if IntersectionObserver not supported
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 3. Stagger children — grupos con [data-stagger]
+      document.querySelectorAll('[data-stagger]').forEach((parent) => {
+        const children = parent.querySelectorAll(':scope > *');
+        children.forEach((child, i) => {
+          (child as HTMLElement).style.transitionDelay = `${i * 80}ms`;
+          child.setAttribute('data-reveal-child', '');
+        });
+      });
+    </script>
   </body>
 </html>

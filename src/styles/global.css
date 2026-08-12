@@ -2,35 +2,35 @@
 
 @theme {
   /* ── Colores ── */
-  --color-rosa-primary: #B94F7A;
+  --color-rosa-primary:   #B94F7A;
   --color-rosa-secondary: #C96A91;
-  --color-rosa-soft: #E8B6C8;
-  --color-rosa-light: #F7E6ED;
+  --color-rosa-soft:      #E8B6C8;
+  --color-rosa-light:     #F7E6ED;
 
-  --color-ink: #171717;
-  --color-ink-text: #333333;
-  --color-ink-soft: #666666;
+  --color-ink:       #171717;
+  --color-ink-text:  #333333;
+  --color-ink-soft:  #666666;
 
-  --color-background: #FFFFFF;
+  --color-background:      #FFFFFF;
   --color-background-soft: #FCF7F9;
 
   --color-border: #EBD4DE;
 
   --color-success: #5F9270;
-  --color-error: #B94F7A;
+  --color-error:   #B94F7A;
 
   /* ── Tipografía ── */
-  --font-sans: "Montserrat", sans-serif;
+  --font-sans:   "Montserrat", sans-serif;
   --font-script: "Great Vibes", cursive;
 
   /* ── Tamaños máximos ── */
   --width-site: 1180px;
 
   /* ── Border radius ── */
-  --radius-card: 22px;
-  --radius-soft: 24px;
+  --radius-card:  22px;
+  --radius-soft:  24px;
   --radius-block: 32px;
-  --radius-pill: 999px;
+  --radius-pill:  999px;
 
   /* ── Sombras ── */
   --shadow-soft: 0 10px 30px rgba(185, 79, 122, 0.08);
@@ -38,9 +38,133 @@
 
   /* ── Transiciones ── */
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Animaciones personalizadas ── */
+  --animate-fade-up:      fade-up 0.6s var(--ease-calm) both;
+  --animate-fade-in:      fade-in 0.5s ease both;
+  --animate-slide-right:  slide-right 0.6s var(--ease-calm) both;
+  --animate-slide-left:   slide-left 0.6s var(--ease-calm) both;
+  --animate-scale-in:     scale-in 0.5s var(--ease-calm) both;
+  --animate-pulse-soft:   pulse-soft 3s ease-in-out infinite;
+  --animate-float:        float 4s ease-in-out infinite;
+  --animate-spin-slow:    spin-slow 8s linear infinite;
 }
 
-/* ── Reset y base global ── */
+/* ═══════════════════════════════════════════════
+   Keyframes
+═══════════════════════════════════════════════ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.06); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   Clases utilitarias de animación
+═══════════════════════════════════════════════ */
+.animate-fade-up     { animation: var(--animate-fade-up); }
+.animate-fade-in     { animation: var(--animate-fade-in); }
+.animate-slide-right { animation: var(--animate-slide-right); }
+.animate-slide-left  { animation: var(--animate-slide-left); }
+.animate-scale-in    { animation: var(--animate-scale-in); }
+.animate-pulse-soft  { animation: var(--animate-pulse-soft); }
+.animate-float       { animation: var(--animate-float); }
+.animate-spin-slow   { animation: var(--animate-spin-slow); }
+
+/* Delays */
+.delay-100  { animation-delay: 100ms; }
+.delay-200  { animation-delay: 200ms; }
+.delay-300  { animation-delay: 300ms; }
+.delay-400  { animation-delay: 400ms; }
+.delay-500  { animation-delay: 500ms; }
+.delay-700  { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* ═══════════════════════════════════════════════
+   Intersection Observer — Reveal on scroll
+   Elementos con [data-reveal] arrancan invisibles
+   y se animan al entrar al viewport
+═══════════════════════════════════════════════ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-calm), transform 0.65s var(--ease-calm);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="left"] {
+  transform: translateX(-22px);
+}
+[data-reveal="left"].is-visible {
+  transform: translateX(0);
+}
+[data-reveal="right"] {
+  transform: translateX(22px);
+}
+[data-reveal="right"].is-visible {
+  transform: translateX(0);
+}
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+[data-reveal="scale"].is-visible {
+  transform: scale(1);
+}
+
+/* Stagger: cada hijo con [data-reveal-child] se retrasa automáticamente */
+[data-reveal-child]:nth-child(1) { transition-delay: 0ms; }
+[data-reveal-child]:nth-child(2) { transition-delay: 80ms; }
+[data-reveal-child]:nth-child(3) { transition-delay: 160ms; }
+[data-reveal-child]:nth-child(4) { transition-delay: 240ms; }
+[data-reveal-child]:nth-child(5) { transition-delay: 320ms; }
+[data-reveal-child]:nth-child(6) { transition-delay: 400ms; }
+[data-reveal-child]:nth-child(7) { transition-delay: 480ms; }
+[data-reveal-child]:nth-child(8) { transition-delay: 560ms; }
+
+/* ═══════════════════════════════════════════════
+   Reset y base global
+═══════════════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
 }
@@ -73,4 +197,46 @@ a {
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════
+   Scroll progress bar (top)
+═══════════════════════════════════════════════ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #B94F7A, #E8B6C8);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ═══════════════════════════════════════════════
+   Hover lift global para tarjetas (micro-interacción)
+═══════════════════════════════════════════════ */
+.card-hover {
+  transition: transform 0.3s var(--ease-calm), box-shadow 0.3s var(--ease-calm);
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+/* ═══════════════════════════════════════════════
+   Focus-visible accesible
+═══════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid #B94F7A;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════
+   Selección de texto con color de marca
+═══════════════════════════════════════════════ */
+::selection {
+  background: #F7E6ED;
+  color: #B94F7A;
 }
